@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,16 +28,21 @@ const CFG = {
 
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#26303d;--txt:#e6edf3;--dim:#8b949e;
---on:#2ea043;--off:#21262d;--warn:#d29922;--bad:#f85149}
+--on:#2ea043;--off:#21262d;--warn:#d29922;--bad:#f85149;--bar:#0b0f14;--ok:#3fb950;--err:#f85149}
+[data-theme="light"]{--bg:#f6f8fa;--card:#ffffff;--line:#d8dee4;--txt:#1f2328;--dim:#59636e;
+--on:#1f883d;--off:#eaeef2;--warn:#9a6700;--bad:#cf222e;--bar:#eaeef2;--ok:#1a7f37;--err:#cf222e}
 *{box-sizing:border-box}
 body{margin:0;padding:14px;background:var(--bg);color:var(--txt);
 font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;max-width:760px;margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 h1{font-size:18px;margin:0;letter-spacing:.3px}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-inline-start:auto}
 .pill{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--off);
 color:var(--dim);white-space:nowrap;border:1px solid var(--line)}
-.pill.ok{color:#3fb950;border-color:rgba(46,160,67,.5)}
-.pill.bad{color:#f85149;border-color:rgba(248,81,73,.5)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.bad{color:var(--err);border-color:var(--err)}
+.ico{width:auto;margin:0;padding:6px 10px;font-size:13px;font-weight:600;
+background:var(--off);color:var(--txt);border:1px solid var(--line);border-radius:10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -47,7 +52,7 @@ color:var(--dim);white-space:nowrap;border:1px solid var(--line)}
 .bal{margin-top:10px}
 .top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim);gap:8px}
 .num{font-size:22px;color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums}
-.bar{height:10px;background:#0b0f14;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar{height:10px;background:var(--bar);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
 .bar>i{display:block;height:100%;width:0;background:var(--on);transition:width .4s}
 .bar>i.low{background:var(--warn)}
 .bar>i.empty{background:var(--bad)}
@@ -59,7 +64,7 @@ button:disabled{opacity:.45;cursor:default}
 .mini button{margin:0;padding:12px;font-size:14px;background:var(--off);color:var(--txt);border:1px solid var(--line)}
 #setup{display:none;margin-top:10px}
 #setup input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);
-background:#0b0f14;color:var(--txt);font-family:inherit;font-size:15px}
+background:var(--bar);color:var(--txt);font-family:inherit;font-size:15px}
 #setup button{padding:12px;font-size:15px}
 .foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--dim)}
 .warn{color:var(--warn)}
@@ -70,55 +75,145 @@ background:#0b0f14;color:var(--txt);font-family:inherit;font-size:15px}
 
 <header>
   <h1>VoltaSense</h1>
-  <span id="conn" class="pill">بيتصل...</span>
+  <div class="tools">
+    <span id="conn" class="pill">--</span>
+    <button id="lang" class="ico" title="Language">EN</button>
+    <button id="theme" class="ico" title="Theme">--</button>
+  </div>
 </header>
 
 <section class="grid">
-  <div class="card"><span class="lbl">الفولت</span><span class="val" dir="ltr"><b id="v">--</b> <small>V</small></span></div>
-  <div class="card"><span class="lbl">التيار</span><span class="val" dir="ltr"><b id="a">--</b> <small>A</small></span></div>
-  <div class="card"><span class="lbl">القدرة</span><span class="val" dir="ltr"><b id="w">--</b> <small>W</small></span></div>
-  <div class="card"><span class="lbl">التردد</span><span class="val" dir="ltr"><b id="hz">--</b> <small>Hz</small></span></div>
+  <div class="card"><span class="lbl" data-i="v">الفولت</span><span class="val" dir="ltr"><b id="v">--</b> <small>V</small></span></div>
+  <div class="card"><span class="lbl" data-i="a">التيار</span><span class="val" dir="ltr"><b id="a">--</b> <small>A</small></span></div>
+  <div class="card"><span class="lbl" data-i="w">القدرة</span><span class="val" dir="ltr"><b id="w">--</b> <small>W</small></span></div>
+  <div class="card"><span class="lbl" data-i="hz">التردد</span><span class="val" dir="ltr"><b id="hz">--</b> <small>Hz</small></span></div>
 </section>
 
 <section class="card bal">
-  <div class="top"><span>الرصيد المتبقي</span><span class="num" dir="ltr" id="bal">--</span></div>
+  <div class="top"><span data-i="bal">الرصيد المتبقي</span><span class="num" dir="ltr" id="bal">--</span></div>
   <div class="bar"><i id="fill"></i></div>
-  <div class="top"><span>استهلكت <b id="used" dir="ltr">--</b></span><span id="pct"></span></div>
+  <div class="top"><span><span data-i="used">استهلكت</span> <b id="used" dir="ltr">--</b></span><span id="pct"></span></div>
 </section>
 
-<button id="lamp" class="off" disabled>اللمبة: --</button>
+<button id="lamp" class="off" disabled>--</button>
 
 <div class="mini">
-  <button id="rec">شحن (تصفير العداد)</button>
-  <button id="recon">إعادة الاتصال</button>
+  <button id="rec" data-i="recharge">شحن (تصفير العداد)</button>
+  <button id="recon" data-i="reconnect">إعادة الاتصال</button>
 </div>
 
 <div id="setup">
   <input id="pwd" type="password" placeholder="باسورد سيرفر MQTT" autocomplete="current-password">
-  <button id="save">حفظ واتصال</button>
+  <button id="save" data-i="save">حفظ واتصال</button>
 </div>
 
 <div class="foot">
-  <span id="age">مستني أول قراءة...</span>
+  <span id="age">--</span>
   <span id="extra"></span>
 </div>
 
 <script src="https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+
+/* ---------------- اللغة ---------------- */
+const S = {
+  ar: {
+    v: "الفولت", a: "التيار", w: "القدرة", hz: "التردد",
+    bal: "الرصيد المتبقي", used: "استهلكت",
+    conn_idle: "بيتصل...", conn_ok: "متصل", conn_retry: "بيعيد الاتصال...",
+    conn_off: "انقطع الاتصال", conn_devoff: "الجهاز غير متصل",
+    conn_cfg: "عدّل إعدادات البروكر في أول الملف", conn_err: "خطأ في الاتصال",
+    lamp_unknown: "اللمبة: --", lamp_on: "اللمبة شغالة · دوس لإطفائها",
+    lamp_off: "اللمبة مقفولة · دوس لتشغيلها",
+    recharge: "شحن (تصفير العداد)", reconnect: "إعادة الاتصال",
+    pwd: "باسورد سيرفر MQTT", save: "حفظ واتصال",
+    live: "تحديث لحظي", ago: "آخر قراءة قبل {n} ثانية", waiting: "مستني أول قراءة...",
+    no_mains: "مفيش كهربا على الجهاز", cut_v: "قاطع بسبب فولت عالي", cut_b: "الرصيد خلص",
+    confirm: "تصفير عداد الاستهلاك؟ الرصيد الكلي مش هيتغير.",
+    lang: "EN", dark: "غامق", light: "فاتح"
+  },
+  en: {
+    v: "Voltage", a: "Current", w: "Power", hz: "Frequency",
+    bal: "Remaining balance", used: "Used",
+    conn_idle: "Connecting...", conn_ok: "Connected", conn_retry: "Reconnecting...",
+    conn_off: "Disconnected", conn_devoff: "Device offline",
+    conn_cfg: "Fill in the broker config at the top of the file", conn_err: "Connection error",
+    lamp_unknown: "Lamp: --", lamp_on: "Lamp is ON · tap to turn off",
+    lamp_off: "Lamp is OFF · tap to turn on",
+    recharge: "Recharge", reconnect: "Reconnect",
+    pwd: "MQTT broker password", save: "Save & connect",
+    live: "Live", ago: "Last reading {n}s ago", waiting: "Waiting for the first reading...",
+    no_mains: "No mains power", cut_v: "Cut: over-voltage", cut_b: "Cut: balance finished",
+    confirm: "Reset the usage counter? The total budget stays the same.",
+    lang: "ع", dark: "Dark", light: "Light"
+  }
+};
+let lang = localStorage.getItem("vs_lang") || "ar";
+let theme = localStorage.getItem("vs_theme") ||
+            (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+const T = () => S[lang];
+
+/* ---------------- الحالة ---------------- */
 let pass = CFG.pass || localStorage.getItem("vs_pw") || "";
-let cli = null, connected = false, relay = null, budget = 0, last = 0;
+let cli = null, connected = false;
+const st = { conn: "idle", relay: null, last: 0, note: "", noteCls: "" };
 
 const topic = s => CFG.prefix + "/" + s;
 const fmt = (n, d) => (n === undefined || n === null || isNaN(n)) ? "--" : Number(n).toFixed(d);
 
-function pill(txt, cls) { const p = $("conn"); p.textContent = txt; p.className = "pill" + (cls ? " " + cls : ""); }
+/* ---------------- الرسم ---------------- */
+function drawConn() {
+  const p = $("conn");
+  p.textContent = T()["conn_" + st.conn] || T().conn_idle;
+  p.className = "pill" + (st.conn === "ok" ? " ok" : (["off", "devoff", "cfg", "err"].includes(st.conn) ? " bad" : ""));
+}
 
+function drawLamp() {
+  const b = $("lamp");
+  b.disabled = !connected || st.relay === null;
+  b.textContent = st.relay === null ? T().lamp_unknown : (st.relay ? T().lamp_on : T().lamp_off);
+  b.className = st.relay ? "" : "off";
+}
+
+function drawAge() {
+  if (!st.last) { $("age").textContent = T().waiting; $("age").className = ""; return; }
+  const s = Math.round((Date.now() - st.last) / 1000);
+  $("age").textContent = s < 3 ? T().live : T().ago.replace("{n}", s);
+  $("age").className = s > 12 ? "bad" : (s > 5 ? "warn" : "");
+}
+
+function drawNote() {
+  $("extra").textContent = st.note ? T()[st.note] : "";
+  $("extra").className = st.noteCls;
+}
+
+function draw() { drawConn(); drawLamp(); drawAge(); drawNote(); }
+
+function applyLang() {
+  const d = T();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = d[el.dataset.i]; });
+  $("lang").textContent = d.lang;
+  $("pwd").placeholder = d.pwd;
+  applyTheme();
+  draw();
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  $("theme").textContent = theme === "dark" ? T().dark : T().light;
+  document.querySelector('meta[name="theme-color"]')
+          .setAttribute("content", theme === "dark" ? "#0d1117" : "#f6f8fa");
+}
+
+/* ---------------- الاتصال ---------------- */
 function start() {
-  if (!CFG.host || /xxxx/i.test(CFG.host)) { pill("عدّل إعدادات البروكر في أول الملف", "bad"); return; }
+  if (!CFG.host || /xxxx/i.test(CFG.host)) { st.conn = "cfg"; drawConn(); return; }
   if (!pass) { $("setup").style.display = "block"; return; }
   $("setup").style.display = "none";
-  pill("بيتصل...");
+  st.conn = "idle"; drawConn();
 
   const c = mqtt.connect("wss://" + CFG.host + ":" + CFG.port + (CFG.path || ""), {
     username: CFG.user,
@@ -132,20 +227,23 @@ function start() {
   cli = c;
 
   c.on("connect", () => {
-    connected = true;
-    pill("متصل", "ok");
+    connected = true; st.conn = "ok"; drawConn(); drawLamp();
     c.subscribe([topic("data"), topic("status")], { qos: 1 });
   });
-  c.on("reconnect", () => { connected = false; pill("بيعيد الاتصال..."); lampBtn(); });
-  c.on("close", () => { connected = false; pill("انقطع الاتصال", "bad"); lampBtn(); });
-  c.on("error", e => { pill("خطأ: " + (e && e.message ? e.message : "اتصال مرفوض"), "bad"); });
+  c.on("reconnect", () => { connected = false; st.conn = "retry"; drawConn(); drawLamp(); });
+  c.on("close", () => { connected = false; st.conn = "off"; drawConn(); drawLamp(); });
+  c.on("error", () => { st.conn = "err"; drawConn(); });
   c.on("message", (t, buf) => {
     const s = buf.toString();
-    if (t.slice(-7) === "/status") { if (s === "offline") pill("الجهاز غير متصل", "bad"); return; }
+    if (t.slice(-7) === "/status") {
+      if (s === "offline") { st.conn = "devoff"; drawConn(); }
+      return;
+    }
     try { apply(JSON.parse(s)); } catch (e) { }
   });
 }
 
+/* ---------------- البيانات ---------------- */
 function apply(d) {
   const g = (a, b) => (d[a] !== undefined ? d[a] : d[b]);
 
@@ -154,7 +252,7 @@ function apply(d) {
   $("w").textContent  = fmt(g("w", "power"), 1);
   $("hz").textContent = fmt(g("hz", "frequency"), 1);
 
-  budget = Number(g("budget", "budget_kwh") || budget || 0);
+  const budget = Number(g("budget", "budget_kwh") || 0);
   const kwh = Number(g("kwh", "energy") || 0);
   const rem = Math.max(0, budget - kwh);
   const p = budget > 0 ? Math.max(0, Math.min(100, rem / budget * 100)) : 0;
@@ -166,38 +264,30 @@ function apply(d) {
   f.style.width = p + "%";
   f.className = p <= 5 ? "empty" : (p <= 30 ? "low" : "");
 
-  if (d.relay !== undefined) { relay = !!d.relay; lampBtn(); }
+  if (d.relay !== undefined) st.relay = !!d.relay;
 
-  let note = "", cls = "";
-  if (d.mains_on === false) { note = "مفيش كهربا على الجهاز"; cls = "warn"; }
-  else if (d.cut_volt) { note = "قاطع بسبب فولت عالي"; cls = "bad"; }
-  else if (d.cut_budget) { note = "الرصيد خلص"; cls = "bad"; }
-  $("extra").textContent = note;
-  $("extra").className = cls;
+  st.note = ""; st.noteCls = "";
+  if (d.mains_on === false) { st.note = "no_mains"; st.noteCls = "warn"; }
+  else if (d.cut_volt) { st.note = "cut_v"; st.noteCls = "bad"; }
+  else if (d.cut_budget) { st.note = "cut_b"; st.noteCls = "bad"; }
 
-  last = Date.now();
-  if (connected) pill("متصل", "ok");
+  st.last = Date.now();
+  if (connected) { st.conn = "ok"; }
+  draw();
 }
 
-function lampBtn() {
-  const b = $("lamp");
-  b.disabled = !connected || relay === null;
-  if (relay === null) { b.textContent = "اللمبة: --"; b.className = "off"; return; }
-  b.textContent = relay ? "اللمبة شغالة — دوس لإطفائها" : "اللمبة مقفولة — دوس لتشغيلها";
-  b.className = relay ? "" : "off";
-}
-
+/* ---------------- الأزرار ---------------- */
 $("lamp").onclick = () => {
-  if (!cli || !connected || relay === null) return;
-  const want = !relay;
+  if (!cli || !connected || st.relay === null) return;
+  const want = !st.relay;
   cli.publish(topic("cmd"), JSON.stringify({ relay: want ? "on" : "off" }), { qos: 1 });
-  relay = want;
-  lampBtn();
+  st.relay = want;
+  drawLamp();
 };
 
 $("rec").onclick = () => {
   if (!cli || !connected) return;
-  if (!confirm("تصفير عداد الاستهلاك؟ الرصيد الكلي مش هيتغير.")) return;
+  if (!confirm(T().confirm)) return;
   cli.publish(topic("cmd"), JSON.stringify({ recharge: 1 }), { qos: 1 });
 };
 
@@ -216,13 +306,22 @@ $("save").onclick = () => {
 };
 $("pwd").addEventListener("keydown", e => { if (e.key === "Enter") $("save").click(); });
 
-setInterval(() => {
-  if (!last) return;
-  const s = Math.round((Date.now() - last) / 1000);
-  $("age").textContent = s < 3 ? "تحديث لحظي" : "آخر قراءة قبل " + s + " ثانية";
-  $("age").className = s > 12 ? "bad" : (s > 5 ? "warn" : "");
-}, 1000);
+$("lang").onclick = () => {
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("vs_lang", lang);
+  applyLang();
+};
 
+$("theme").onclick = () => {
+  theme = theme === "dark" ? "light" : "dark";
+  localStorage.setItem("vs_theme", theme);
+  applyTheme();
+};
+
+setInterval(drawAge, 1000);
+
+applyTheme();
+applyLang();
 start();
 </script>
 </body>
